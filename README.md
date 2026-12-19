@@ -10,3 +10,5 @@ The app declares `minSdk 5` (Android 2.0). This is a legacy compatibility target
 
 ## APK
 After a successful Actions run, download the `DarOld-Launcher-debug` artifact, unzip it, and install `app-debug.apk`.
+
+Build trigger update.
