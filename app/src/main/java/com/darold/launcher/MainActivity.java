@@ -3,6 +3,10 @@ package com.darold.launcher;
 import android.app.Activity;
 import android.os.Bundle;
 import android.content.Intent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.graphics.PorterDuff;
 import android.content.pm.ResolveInfo;
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -20,12 +24,35 @@ import java.util.Locale;
 
 public class MainActivity extends Activity {
     private LauncherView launcherView;
+    private boolean screenWasTurnedOff = false;
+    private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent intent) {
+            String action = intent.getAction();
+            if (Intent.ACTION_SCREEN_OFF.equals(action)) {
+                screenWasTurnedOff = true;
+            } else if (Intent.ACTION_SCREEN_ON.equals(action) && screenWasTurnedOff) {
+                screenWasTurnedOff = false;
+                if (launcherView != null) {
+                    launcherView.showLockScreen();
+                }
+            }
+        }
+    };
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().getDecorView().setSystemUiVisibility(0);
         launcherView = new LauncherView();
         setContentView(launcherView);
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(Intent.ACTION_SCREEN_OFF);
+        filter.addAction(Intent.ACTION_SCREEN_ON);
+        registerReceiver(screenReceiver, filter);
     }
+    @Override protected void onDestroy() {
+        try { unregisterReceiver(screenReceiver); } catch (Exception ignored) {}
+        super.onDestroy();
+    }
+
     @Override protected void onResume() {
         super.onResume();
         if (launcherView != null) launcherView.loadApps();
@@ -38,9 +65,14 @@ public class MainActivity extends Activity {
         private final SimpleDateFormat dateFormat = new SimpleDateFormat("EEEE, d MMMM", Locale.getDefault());
         private float scale, downY;
         private int width, height;
-        private boolean lockScreen = true;
+        private boolean lockScreen = false;
 
         LauncherView() { super(MainActivity.this); setLayerType(View.LAYER_TYPE_SOFTWARE, null); loadApps(); }
+
+        void showLockScreen() {
+            lockScreen = true;
+            invalidate();
+        }
 
         void loadApps() {
             apps.clear();
@@ -86,6 +118,8 @@ public class MainActivity extends Activity {
             Drawable d=info.loadIcon(getPackageManager());
             if(d!=null) {
                 int save=c.save();
+                d = d.mutate();
+                d.setColorFilter(0xff555555, PorterDuff.Mode.SRC_IN);
                 d.setBounds((int)left,(int)top,(int)(left+size),(int)(top+size));
                 d.draw(c); c.restoreToCount(save);
             }
@@ -130,7 +164,6 @@ public class MainActivity extends Activity {
                 if(downY-y>35*scale){lockScreen=false;invalidate();}
                 return true;
             }
-            if(y-downY>45*scale && downY<45*scale){lockScreen=true;invalidate();return true;}
             float left=20*scale,gap=12*scale,w=(width-2*left-gap)/2f,h=90*scale,top=112*scale;
             if(y>=top && y<top+2*(h+gap)){
                 int col=x<width/2f?0:1,row=y<top+h?0:1,index=row*2+col;
