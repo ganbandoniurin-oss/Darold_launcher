@@ -24,7 +24,6 @@ public class MainActivity extends Activity {
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().getDecorView().setSystemUiVisibility(0);
         launcherView = new LauncherView();
         setContentView(launcherView);
     }
