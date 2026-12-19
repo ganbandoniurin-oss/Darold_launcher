@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.darold.musicringtone'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.darold.musicringtone'
+        minSdk 5
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+}
