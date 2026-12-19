@@ -45,7 +45,6 @@ public class MainActivity extends Activity {
 
         LauncherView() {
             super(MainActivity.this);
-            setLayerType(View.LAYER_TYPE_SOFTWARE, null);
             loadApps();
         }
 
@@ -102,7 +101,6 @@ public class MainActivity extends Activity {
                 p.setTextSize(25 * scale);
                 c.drawText(symbols[i], left + tileW / 2f, top + 43 * scale, p);
                 p.setTextSize(10 * scale);
-                p.setLetterSpacingCompat();
                 c.drawText(names[i], left + tileW / 2f, top + 68 * scale, p);
             }
 
@@ -144,7 +142,7 @@ public class MainActivity extends Activity {
                     Intent launch;
                     if (index == 1) {
                         launch = new Intent(Intent.ACTION_MAIN);
-                        launch.addCategory(Intent.CATEGORY_APP_MESSAGING);
+                        launch.addCategory("android.intent.category.APP_MESSAGING");
                     } else launch = new Intent(action);
                     launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     startActivity(launch);
