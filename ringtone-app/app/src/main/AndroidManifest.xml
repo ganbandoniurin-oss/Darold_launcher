@@ -1,8 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
-    <application android:theme="@android:style/Theme.Light" android:label="Music Ringtone" android:allowBackup="false">
-        <activity android:name=".MainActivity" android:label="Music Ringtone" android:exported="true">
+    <application android:theme="@android:style/Theme.Light" android:label="ЗамениГудОК" android:allowBackup="false">
+        <activity android:name=".MainActivity" android:label="ЗамениГудОК" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
